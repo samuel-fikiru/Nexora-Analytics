@@ -13,33 +13,33 @@ const Navbar = () => {
         <li>Home</li>
         <li>About Us</li>
         <li>Contact</li>
-        <li>My Account</li>
-        <li className="px-5 bg-black rounded py-2 text-white font-medium">
+        <li className="px-5 bg-black rounded py-2 text-white font-medium text-sm">
           Sign In
         </li>
-        <li className="px-5 bg-black rounded py-2 text-white font-medium">
+        <li className="px-5 bg-black rounded py-2 text-white font-medium text-sm">
           Start Free Trial
         </li>
       </ul>
 
-      <button className="md:hidden" onClick={() => setisOpen(!isOpen)}>
+      <button className="md:hidden text-xl" onClick={() => setisOpen(!isOpen)}>
         {isOpen ? <HiX /> : <HiMenuAlt3 />}
       </button>
-      
-        <ul
-          className={
-            isOpen
-              ? "fixed bg-amber-50 w-100 left-0 top-0 bottom-0 py-10 px-10 text-[15px]"
-              : "fixed bg-amber-50 -left-100 w-100 top-0 bottom-0 py-10 px-10 text-[15px] "
-          }
-        >
-          <li className="py-2">Home</li>
-          <li className="py-2">About Us</li>
-          <li className="py-2">Contact</li>
-          <li className="py-2">My Account</li>
-          <li className="py-2">Sign In</li>
-          <li className="py-2">Start Free Trial</li>
-        </ul>
+
+      <ul
+        className={
+          isOpen
+            ? "fixed bg-[#C5B29F] w-100 left-0 top-0 bottom-0 py-10 pl-10 text-[15px] transition-all duration-300"
+            : "fixed bg-[#C5B29F] -left-100 w-100 top-0 bottom-0 py-10 px-10 text-[15px] transition-all duration-300"
+        }
+      >
+        <li className="py-3 font-medium border-b border-stone-500">Home</li>
+        <li className="py-3 font-medium border-b border-stone-500">About Us</li>
+        <li className="py-3 font-medium border-b border-stone-500">Contact</li>
+        <li className="py-3 font-medium border-b border-stone-500">Sign In</li>
+        <li className="py-3 font-medium border-b border-stone-500">
+          Start Free Trial
+        </li>
+      </ul>
     </div>
   );
 };
