@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Menu from "./Menu";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
+import Button from "./Button";
 
 const Navbar = () => {
   const [isOpen, setisOpen] = useState(false);
@@ -17,9 +18,8 @@ const Navbar = () => {
         {navLinks.map((link) => (
           <li key={link}>{link}</li>
         ))}
-
-        <li className={DesktopLinkStyle}>Sign In</li>
-        <li className={DesktopLinkStyle}>Start Free Trial</li>
+        <Button btnText="Sign In" />
+        <Button btnText="Start Free Trial" />
       </ul>
 
       <button className="md:hidden text-xl" onClick={() => setisOpen(!isOpen)}>
@@ -34,6 +34,7 @@ const Navbar = () => {
             {link}
           </li>
         ))}
+
         <li className={mobileLinkStyle}>Sign In</li>
         <li className={mobileLinkStyle}>Start Free Trial</li>
       </ul>
