@@ -22,12 +22,15 @@ const Navbar = () => {
         <Button btnText="Start Free Trial" />
       </ul>
 
-      <button className="md:hidden text-xl" onClick={() => setisOpen(!isOpen)}>
+      <button
+        className={`md:hidden text-xl`}
+        onClick={() => setisOpen(!isOpen)}
+      >
         {isOpen ? <HiX /> : <HiMenuAlt3 />}
       </button>
 
       <ul
-        className={`fixed bg-[#C5B29F] w-100 top-0 bottom-0 py-10 pl-10 text-[15px] transition-transform duration-300 left-0 ${isOpen ? "translat-x-0" : "-translate-x-full"}`}
+        className={`md:hidden fixed bg-[#C5B29F] min-w-60 w-[50%]  top-0 bottom-0 py-10 pl-10 text-[15px] transition-transform duration-300 left-0 ${isOpen ? "translat-x-0" : "-translate-x-full"}`}
       >
         {navLinks.map((link) => (
           <li key={link} className="py-3 font-medium border-b border-stone-500">
@@ -41,5 +44,4 @@ const Navbar = () => {
     </div>
   );
 };
-
 export default Navbar;
