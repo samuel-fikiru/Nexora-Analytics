@@ -3,21 +3,25 @@ import Button from "./Button";
 
 const Analytics = () => {
   return (
-    <div className="items-center justify-center flex-row gap-10 bg-black text-white p-10">
+    <div className="flex flex-col md:flex-row items-center justify-center  gap-10 bg-white  p-10 py-20 overflow-hidden">
       <img
-        className="rounded w-[50%] md:w-[50%]"
+        className="rounded w-[50%] max-w-140 min-w-75 md:w-[50%]"
         src="src\assets\analytics.jpg"
         alt=""
       />
       <div>
-        <h2>Your Business, At a Glance</h2>
-        <h1>Manage All Your Business Data in One Place</h1>
-        <p>
+        <h2 className="text-xl md:text-xl lg:text-2xl font-bold ">
+          Your Business, At a Glance
+        </h2>
+        <h1 className="text-3xl md:text-4xl lg:text-4xl font-bold py-3">
+          Manage All Your Business Data in One Place
+        </h1>
+        <p className="text-md md:text-lg font-medium py-2 mb-4">
           Bring your business metrics together in one powerful dashboard.
           Monitor revenue, track customer activity, measure performance, and
           uncover meaningful trends without switching between multiple tools.
         </p>{" "}
-        <Button className="mx-auto" btnText={"View Platform"} />
+        <Button btnText={"View Platform"} />
       </div>
     </div>
   );
