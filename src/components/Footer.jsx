@@ -1,22 +1,42 @@
 import React from "react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
 
 const Footer = () => {
+  const socials = [
+    { icon: <FaFacebookF size={25} />, link: "https://facebook.com" },
+    { icon: <FaInstagram size={25} />, link: "https://instagram.com" },
+    { icon: <FaLinkedinIn size={25} />, link: "https://linkedin.com" },
+    { icon: <FaXTwitter size={25} />, link: "https://x.com" },
+    { icon: <FaYoutube size={25} />, link: "https://youtube.com" },
+  ];
   return (
-    <footer>
+    <footer className="py-5 px-5">
       <div>
         <h1 className="font-bold text-3xl">Nexora Analytics</h1>
-        <p>
+        <p className="my-5">
           Nexora Analytics helps businesses turn complex data into clear,
           actionable insights. Our platform makes it easier to monitor
           performance, understand customers, and make confident business
           decisions.
         </p>
-        <div className="icons"></div>
+        <div className="flex justify-between my-5 mx-10">
+          {socials.map((social, index) => (
+            <a key={index} href={social.link}>
+              {social.icon}
+            </a>
+          ))}
+        </div>
       </div>
-      <div>
+      <div className="flex justify-between">
         <div>
           <h3 className="font-semibold text-lg mb-4">Company</h3>
-          <ul className="space-y-3 text-gray-400 text-sm">
+          <ul className="space-y-3 text-gray-800 text-sm">
             <li>
               <a href="/about" className="hover:text-white">
                 About Us
@@ -46,7 +66,7 @@ const Footer = () => {
         </div>
         <div>
           <h3 className="font-semibold text-lg mb-4">Support</h3>
-          <ul className="space-y-3 text-gray-400 text-sm">
+          <ul className="space-y-3 text-gray-800 text-sm">
             <li>
               <a href="/support" className="hover:text-white">
                 Customer Support
@@ -66,7 +86,7 @@ const Footer = () => {
         </div>
         <div>
           <h3 className="font-semibold text-lg mb-4">Solutions</h3>
-          <ul className="space-y-3 text-gray-400 text-sm">
+          <ul className="space-y-3 text-gray-800 text-sm">
             <li>
               <a href="/analytics" className="hover:text-white">
                 Business Analytics
@@ -86,7 +106,7 @@ const Footer = () => {
         </div>
         <div>
           <h3 className="font-semibold text-lg mb-4">Legal</h3>
-          <ul className="space-y-3 text-gray-400 text-sm">
+          <ul className="space-y-3 text-gray-800 text-sm">
             <li>
               <a href="/privacy" className="hover:text-white">
                 Privacy Policy
@@ -109,9 +129,9 @@ const Footer = () => {
             </li>
           </ul>
         </div>
-        <div className="max-w-7xl mx-auto border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
-          © {new Date().getFullYear()} Nexora Analytics. All rights reserved.
-        </div>
+      </div>
+      <div className="max-w-7xl mx-auto border-t border-gray-800 mt-10 pt-6 text-center text-gray-700 text-sm">
+        © {new Date().getFullYear()} Nexora Analytics. All rights reserved.
       </div>
     </footer>
   );
